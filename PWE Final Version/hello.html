@@ -1,0 +1,341 @@
+<!doctype html>
+<html class="theme-auto">
+  <head>
+    <meta charset="utf-8">
+    <title>Poliwatch Controls</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        --bg: #f7f7fb;
+        --text: #111;
+        --section-bg: #fff;
+        --section-border: #e3e3ec;
+        --pill-bg: #f0f0f6;
+        --pill-border: #d0d0da;
+        --pill-active-bg: #111;
+        --pill-active-text: #fff;
+        --pill-active-border: #111;
+        --toggle-bg: #cfd2dc;
+        --toggle-on-bg: #1d72f2;
+        --toggle-knob: #fff;
+        --hint: #4a4c58;
+        --status: #222;
+        --input-bg: #fff;
+        --input-border: #d0d0da;
+        --input-text: #111;
+        --input-button-bg: #111;
+        --input-button-text: #fff;
+        --input-button-border: #111;
+        --list-bg: #fafaff;
+        --list-border: #ececf2;
+        --badge-bg: #e9ecf5;
+        --badge-text: #394056;
+        --list-remove: #c62828;
+        --primary-bg: #1d72f2;
+        --primary-border: #1d72f2;
+        --primary-text: #fff;
+        --secondary-bg: #f4f5fb;
+        --secondary-border: #d0d0da;
+        --secondary-text: #111;
+        --shadow: 0 1px 2px rgba(0,0,0,0.16);
+        --knob-shadow: 0 1px 2px rgba(0,0,0,0.18);
+      }
+
+      :root.theme-auto {
+        color-scheme: light;
+      }
+
+      :root.theme-dark {
+        color-scheme: dark;
+        --bg: #0e1118;
+        --text: #f7f7fb;
+        --section-bg: #171b24;
+        --section-border: #1f2531;
+        --pill-bg: #1e2633;
+        --pill-border: #2b3342;
+        --pill-active-bg: #f5f6ff;
+        --pill-active-text: #0c0f18;
+        --pill-active-border: #f5f6ff;
+        --toggle-bg: #2f3747;
+        --toggle-on-bg: #4b8bff;
+        --toggle-knob: #fff;
+        --hint: #b8bed0;
+        --status: #e5e8f1;
+        --input-bg: #0f131b;
+        --input-border: #2b3342;
+        --input-text: #f5f7ff;
+        --input-button-bg: #f5f6ff;
+        --input-button-text: #0c0f18;
+        --input-button-border: #f5f6ff;
+        --list-bg: #121722;
+        --list-border: #1f2531;
+        --badge-bg: #222c3c;
+        --badge-text: #d9def0;
+        --list-remove: #ff8b8b;
+        --primary-bg: #4b8bff;
+        --primary-border: #4b8bff;
+        --primary-text: #fff;
+        --secondary-bg: #121722;
+        --secondary-border: #2b3342;
+        --secondary-text: #e5e8f1;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root.theme-auto {
+          color-scheme: dark;
+          --bg: #0e1118;
+          --text: #f7f7fb;
+          --section-bg: #171b24;
+          --section-border: #1f2531;
+          --pill-bg: #1e2633;
+          --pill-border: #2b3342;
+          --pill-active-bg: #f5f6ff;
+          --pill-active-text: #0c0f18;
+          --pill-active-border: #f5f6ff;
+          --toggle-bg: #2f3747;
+          --toggle-on-bg: #4b8bff;
+          --toggle-knob: #fff;
+          --hint: #b8bed0;
+          --status: #e5e8f1;
+          --input-bg: #0f131b;
+          --input-border: #2b3342;
+          --input-text: #f5f7ff;
+          --input-button-bg: #f5f6ff;
+          --input-button-text: #0c0f18;
+          --input-button-border: #f5f6ff;
+          --list-bg: #121722;
+          --list-border: #1f2531;
+          --badge-bg: #222c3c;
+          --badge-text: #d9def0;
+          --list-remove: #ff8b8b;
+          --primary-bg: #4b8bff;
+          --primary-border: #4b8bff;
+          --primary-text: #fff;
+          --secondary-bg: #121722;
+          --secondary-border: #2b3342;
+          --secondary-text: #e5e8f1;
+        }
+      }
+
+      body {
+        margin: 0;
+        padding: 14px 14px 12px;
+        width: 320px;
+        background: var(--bg);
+        color: var(--text);
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 10px;
+      }
+      section {
+        background: var(--section-bg);
+        border: 1px solid var(--section-border);
+        border-radius: 10px;
+        padding: 10px 12px 12px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0;
+      }
+      .row label {
+        font-size: 13px;
+        flex: 1;
+      }
+      .pill-group {
+        display: flex;
+        gap: 6px;
+      }
+      .pill-group button {
+        border: 1px solid var(--pill-border);
+        background: var(--pill-bg);
+        border-radius: 20px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 120ms ease;
+        color: var(--text);
+      }
+      .pill-group button.active {
+        background: var(--pill-active-bg);
+        color: var(--pill-active-text);
+        border-color: var(--pill-active-border);
+      }
+      .toggle {
+        position: relative;
+        width: 42px;
+        height: 22px;
+        border-radius: 12px;
+        background: var(--toggle-bg);
+        cursor: pointer;
+        transition: background 140ms ease;
+        flex-shrink: 0;
+      }
+      .toggle::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--toggle-knob);
+        transition: transform 140ms ease;
+        box-shadow: var(--knob-shadow);
+      }
+      .toggle.on { background: var(--toggle-on-bg); }
+      .toggle.on::after { transform: translateX(20px); }
+
+      .hint {
+        color: var(--hint);
+        font-size: 12px;
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .status {
+        font-size: 12px;
+        margin-top: 8px;
+        color: var(--status);
+        white-space: pre-wrap;
+      }
+
+      .blacklist-input {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .blacklist-input input {
+        flex: 1;
+        padding: 6px 8px;
+        border: 1px solid var(--input-border);
+        border-radius: 6px;
+        font-size: 13px;
+        background: var(--input-bg);
+        color: var(--input-text);
+      }
+      .blacklist-input button {
+        padding: 6px 10px;
+        font-size: 12px;
+        border: 1px solid var(--input-button-border);
+        background: var(--input-button-bg);
+        color: var(--input-button-text);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .list {
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+        max-height: 120px;
+        overflow: auto;
+      }
+      .list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 8px;
+        border: 1px solid var(--list-border);
+        border-radius: 8px;
+        margin-bottom: 6px;
+        background: var(--list-bg);
+        font-size: 12px;
+        color: var(--text);
+      }
+      .list li .badge {
+        font-size: 11px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        padding: 2px 6px;
+        border-radius: 999px;
+        margin-left: 8px;
+      }
+      .list li button {
+        border: none;
+        background: transparent;
+        color: var(--list-remove);
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .actions button.primary {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 13px;
+        background: var(--primary-bg);
+        color: var(--primary-text);
+        border: 1px solid var(--primary-border);
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .actions button.secondary {
+        padding: 8px 10px;
+        font-size: 13px;
+        background: var(--secondary-bg);
+        color: var(--secondary-text);
+        border: 1px solid var(--secondary-border);
+        border-radius: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Poliwatch controls</h1>
+
+    <section>
+      <div class="row">
+        <label>Theme</label>
+        <div class="pill-group" id="themeGroup">
+          <button data-mode="auto" class="active">Auto</button>
+          <button data-mode="light">Light</button>
+          <button data-mode="dark">Dark</button>
+        </div>
+      </div>
+      <div class="hint">Choose a theme for the popup and stat card. Auto follows your system setting.</div>
+    </section>
+
+    <section>
+      <div class="row">
+        <label for="autoToggle">Automatic scanning</label>
+        <div class="toggle" id="autoToggle" role="switch" aria-checked="true"></div>
+      </div>
+      <div class="hint" id="scanHint">Poliwatch will scan pages automatically.</div>
+      <div class="actions">
+        <button class="primary" id="scanBtn">Scan now</button>
+        <button class="secondary" id="refreshPrefs">Reload prefs</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section>
+      <div class="row" style="margin-bottom:4px;">
+        <label> Sensitive pages blacklist </label>
+      </div>
+      <div class="blacklist-input">
+        <input id="blacklistInput" type="text" placeholder="example.com or https://site" />
+        <button id="addBlacklist">Add</button>
+      </div>
+      <ul class="list" id="customList"></ul>
+      <div class="hint">Built-in protected sites stay enabled; add your own here.</div>
+    </section>
+
+    <section>
+      <div class="row" style="margin-bottom:4px;">
+        <label>Built-in sensitive sites</label>
+      </div>
+      <ul class="list" id="builtinList"></ul>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

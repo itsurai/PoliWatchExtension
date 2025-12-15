@@ -1,0 +1,35 @@
+{
+  "name": "Poliwatch – Nov Alt",
+  "version": "1.1.0",
+  "manifest_version": 3,
+
+  "action": {
+    "default_popup": "hello.html",
+    "default_icon": "default_icon.png"
+  },
+
+  "permissions": ["storage", "tabs"],
+
+    "web_accessible_resources": [
+    { "resources": ["congressmembers.txt", "profiles/*.json"], "matches": ["<all_urls>"] }
+  ],
+
+  "host_permissions":[
+      "https://apibackend-production-e816.up.railway.app/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scan.js"],
+      "css": ["scan.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
